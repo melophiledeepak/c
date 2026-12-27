@@ -34,3 +34,32 @@ section{padding:5rem 6%;border-top:4px solid var(--k)}
 a:focus-visible,button:focus-visible{outline:4px solid var(--b);outline-offset:3px}
 @media(max-width:768px){header{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tape div{animation:none}html{scroll-behavior:auto}}
+/* New colours: mint, navy and teal */
+:root {
+  --y: #d9f2ec;   /* page background (was yellow) */
+  --k: #102a43;   /* text and dark sections */
+  --b: #0f766e;   /* accent */
+}
+
+/* Remove the white card, border, shadow, tilt and caption */
+figure {
+  border: 0;
+  box-shadow: none;
+  background: none;
+  transform: none;
+  transition: none;
+}
+figcaption { display: none; }
+
+/* Oval photo that spins 5 times quickly when the page loads */
+figure img {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border-radius: 50%;
+  animation: spin 0.35s linear 5;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
