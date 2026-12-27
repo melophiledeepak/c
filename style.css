@@ -63,3 +63,6 @@ figure img {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+/* lets links and headings rotate around their own centre */
+a, h1, h2, h3 { display: inline-block; }
+h2, h3 { display: block; width: fit-content; }
