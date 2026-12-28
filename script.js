@@ -12,10 +12,9 @@ document.getElementById("peek").onclick = () => {
 // Hover or touch: 5 full spins in 0.9 seconds
 document.querySelectorAll('img, h1, h2, h3, p, li, a, .btn').forEach(el => {
   el.addEventListener('pointerenter', () => {
-    if (el.getAnimations().length) return; // already spinning
-    el.animate(
+  if (el.getAnimations().some(a => a.id === 'hoverSpin')) return;
      [{ rotate: '0deg' }, { rotate: '720deg' }],
       { duration: 900, easing: 'ease-in-out' }
-    );
+    { duration: 900, easing: 'ease-in-out', id: 'hoverSpin' }
   });
 });
