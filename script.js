@@ -14,7 +14,7 @@ document.querySelectorAll('img, h1, h2, h3, p, li, a, .btn').forEach(el => {
   el.addEventListener('pointerenter', () => {
     if (el.getAnimations().length) return; // already spinning
     el.animate(
-      [{ rotate: '0deg' }, { rotate: '1800deg' }],
+     [{ rotate: '0deg' }, { rotate: '720deg' }],
       { duration: 900, easing: 'ease-in-out' }
     );
   });
