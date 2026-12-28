@@ -18,3 +18,22 @@ document.querySelectorAll('img, h1, h2, h3, p, li, a, .btn').forEach(el => {
     { duration: 900, easing: 'ease-in-out', id: 'hoverSpin' }
   });
 });
+// Shake every element separately
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const random = (min, max) => Math.random() * (max - min) + min;
+
+  document.querySelectorAll('img, h1, h2, h3, p, li, a, button, .btn').forEach(el => {
+    if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+
+    const move = () => `${random(-4, 4)}px ${random(-4, 4)}px`;
+
+    el.animate(
+      { translate: ['0px 0px', move(), move(), move(), '0px 0px'] },
+      {
+        duration: random(400, 900),
+        delay: -random(0, 900),
+        iterations: Infinity
+      }
+    );
+  });
+}
