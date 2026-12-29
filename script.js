@@ -37,3 +37,17 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     );
   });
 }
+document.getElementById('contactForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target;
+  const out = document.getElementById('result');
+  out.textContent = 'Sending...';
+  try {
+    const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+    if (!res.ok) throw new Error();
+    out.textContent = 'Message sent!';
+    form.reset();
+  } catch {
+    out.textContent = 'Could not send. Please try again.';
+  }
+});
