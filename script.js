@@ -1,3 +1,4 @@
+// "Show me the code" replies
 const lines = [
   "403: the code is busy earning money.",
   "Asked the AI. It also refused.",
@@ -6,37 +7,28 @@ const lines = [
   "Fine. Hire me and I’ll show you."
 ];
 let n = 0;
-document.getElementById("peek").onclick = () => {
-  document.getElementById("reply").textContent = lines[n++ % lines.length];
+document.getElementById('peek').onclick = () => {
+  document.getElementById('reply').textContent = lines[n++ % lines.length];
 };
+
+// Shake and hover spin
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const offset = () => `${Math.random() * 8 - 4}px ${Math.random() * 8 - 4}px`;
+
 document.querySelectorAll('img, h1, h2, h3, p, li, a, .btn').forEach(el => {
-  el.addEventListener('pointerenter', () => {
-    if (el.getAnimations().some(a => a.id === 'hoverSpin')) return;
+  if (!calm && !el.closest('#contactForm')) {
     el.animate(
-      [{ rotate: '0deg' }, { rotate: '720deg' }],
-      { duration: 900, easing: 'ease-in-out', id: 'hoverSpin' }
+      { translate: ['0px 0px', offset(), offset(), offset(), '0px 0px'] },
+      { duration: 400 + Math.random() * 500, delay: -Math.random() * 900, iterations: Infinity }
     );
+  }
+  el.addEventListener('pointerenter', () => {
+    if (el.getAnimations().some(a => a.id === 'spin')) return;
+    el.animate({ rotate: ['0deg', '720deg'] }, { duration: 900, easing: 'ease-in-out', id: 'spin' });
   });
 });
-// Shake every element separately
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const random = (min, max) => Math.random() * (max - min) + min;
 
-  document.querySelectorAll('img, h1, h2, h3, p, li, a, button, .btn').forEach(el => {
-    if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
-
-    const move = () => `${random(-4, 4)}px ${random(-4, 4)}px`;
-
-    el.animate(
-      { translate: ['0px 0px', move(), move(), move(), '0px 0px'] },
-      {
-        duration: random(400, 900),
-        delay: -random(0, 900),
-        iterations: Infinity
-      }
-    );
-  });
-}
+// Contact form
 document.getElementById('contactForm').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target;
