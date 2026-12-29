@@ -38,18 +38,22 @@
   </div>
 </section>
 
-<form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-  <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
-  <input type="hidden" name="subject" value="New message from portfolio">
-  <input type="checkbox" name="botcheck" style="display:none">
+<section id="contact" class="dark">
+  <h2>Contact me</h2>
 
-  <input name="name" placeholder="Your name" required>
-  <input type="email" name="email" placeholder="Your email" required>
-  <textarea name="message" placeholder="Purpose or message" required></textarea>
+  <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="5cf98896-00c9-498a-b020-5bc1625d1b34">
+    <input type="hidden" name="subject" value="New message from portfolio">
+    <input type="checkbox" name="botcheck" style="display:none">
 
-  <button type="submit">Send message</button>
-  <output id="result"></output>
-</form>
+    <input type="text" name="name" placeholder="Your name" required>
+    <input type="email" name="email" placeholder="Your email" required>
+    <textarea name="message" placeholder="Purpose or message" required></textarea>
+
+    <button type="submit">Send message</button>
+    <output id="result"></output>
+  </form>
+</section>
 <script src="script.js"></script>
 </body>
 </html>
