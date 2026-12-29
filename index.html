@@ -38,11 +38,18 @@
   </div>
 </section>
 
-<section id="contact" class="dark">
-  <h2>Page me. I’m on call.</h2>
-  <p><a href="mailto:dk47021@gmail.com">dk47021@gmail.com</a><br><a href="tel:+919905852651">+91 99058 52651</a></p>
-  <p class="links"><a href="https://github.com/melophilecoder/">GitHub</a><a href="https://twitter.com/slaxo12">Twitter</a><a href="https://www.instagram.com/atheist.deepak/">Instagram</a><a href="https://www.youtube.com/channel/UCbiqO4enzXLWq6B4TX2f8tg">YouTube</a></p>
-</section>
+<form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+  <input type="hidden" name="subject" value="New message from portfolio">
+  <input type="checkbox" name="botcheck" style="display:none">
+
+  <input name="name" placeholder="Your name" required>
+  <input type="email" name="email" placeholder="Your email" required>
+  <textarea name="message" placeholder="Purpose or message" required></textarea>
+
+  <button type="submit">Send message</button>
+  <output id="result"></output>
+</form>
 <script src="script.js"></script>
 </body>
 </html>
