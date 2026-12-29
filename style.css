@@ -90,3 +90,37 @@ figure img {
     animation: none;
   }
 }
+#contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 480px;
+  margin-top: 2rem;
+}
+
+#contactForm input,
+#contactForm textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  color: #102a43;
+  background: #fff;
+  border: 3px solid #0f766e;
+}
+
+#contactForm textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+#contactForm button {
+  align-self: flex-start;
+  padding: 0.9rem 1.6rem;
+  font: inherit;
+  font-weight: 800;
+  color: #fff;
+  background: #0f766e;
+  border: 3px solid #fff;
+  cursor: pointer;
+}
