@@ -9,13 +9,13 @@ let n = 0;
 document.getElementById("peek").onclick = () => {
   document.getElementById("reply").textContent = lines[n++ % lines.length];
 };
-// Hover or touch: 5 full spins in 0.9 seconds
 document.querySelectorAll('img, h1, h2, h3, p, li, a, .btn').forEach(el => {
   el.addEventListener('pointerenter', () => {
-  if (el.getAnimations().some(a => a.id === 'hoverSpin')) return;
-     [{ rotate: '0deg' }, { rotate: '720deg' }],
-      { duration: 900, easing: 'ease-in-out' }
-    { duration: 900, easing: 'ease-in-out', id: 'hoverSpin' }
+    if (el.getAnimations().some(a => a.id === 'hoverSpin')) return;
+    el.animate(
+      [{ rotate: '0deg' }, { rotate: '720deg' }],
+      { duration: 900, easing: 'ease-in-out', id: 'hoverSpin' }
+    );
   });
 });
 // Shake every element separately
