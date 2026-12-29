@@ -124,3 +124,23 @@ figure img {
   border: 3px solid #fff;
   cursor: pointer;
 }
+#projects, #contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#projects .vault {
+  width: 100%;
+  max-width: 480px;
+}
+
+#contactForm {
+  width: 100%;
+  margin-inline: auto;
+}
+
+#contactForm button {
+  align-self: center;
+}
